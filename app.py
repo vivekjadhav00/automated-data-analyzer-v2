@@ -637,6 +637,14 @@ if uploaded_file is not None:
         styles = getSampleStyleSheet()
         elements = []
 
+        # Prepare numerical data for PDF report
+        numeric_df = df_clean.select_dtypes(include="number")
+
+        numerical_report = numeric_df.describe().T
+
+        # Prepare correlation matrix for PDF report
+        correlation_matrix = numeric_df.corr()              
+
         # Report Title
         elements.append(
             Paragraph(
@@ -755,6 +763,8 @@ if uploaded_file is not None:
             Paragraph("4. Correlation Analysis", styles["Heading2"])
         )
 
+        numeric_df = df_clean.select_dtypes(include="number")
+        correlation_matrix = numeric_df.corr()
         correlation_data = [
             ["Column"] + [
                 str(column) for column in correlation_matrix.columns
@@ -1100,4 +1110,6 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+
 
